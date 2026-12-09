@@ -12,15 +12,15 @@
 <header class="topbar"><div class="in"><a href="index.html" class="back">&larr; Mission Map</a><span class="brand">INSPECTOR<span>CTF</span><em>Sixth Form</em></span><div id="teambar"></div></div></header>
 <main class="wrap">
   <div id="locknote" class="lockednote hidden">This zone is still locked on the Mission Map. You can look around, but capture the earlier flags first.</div>
-  <section class="brief card"><div><span class="tagline">MISSION 12 · C# · 200 pts</span>
+  <section class="brief card"><div><span class="tagline">MISSION 12 · C# / JS · 200 pts</span>
 <h1>Rainbow Hunt</h1>
 <p>A backup of the homework portal's user table has leaked. Passwords are stored as <b>unsalted SHA-256</b> hashes. The IT policy, also leaked, says every password is <b>one word from the approved list followed by two digits</b>, for example <code>harbour04</code>.</p>
 <p>That is one word times 100 endings per word: too many by hand, trivial for a loop. <a href="wordlist.txt" download>Download wordlist.txt</a></p>
-<p class="goal"><b>Goal:</b> recover the <code>admin</code> password in C#, then log in below to reveal the flag.</p></div><div class="npc" data-avatar="admin" data-cap="IT manager: wrote the password policy"></div></section>
+<p class="goal"><b>Goal:</b> recover the <code>admin</code> password in C# or JavaScript, then log in below to reveal the flag.</p></div><div class="npc" data-avatar="admin" data-cap="IT manager: wrote the password policy"></div></section>
   <section class="target"><div class="chrome"><i></i><i></i><i></i><span class="url">https://homework.northgate-sixth.example/leaked-users.sql</span></div><div class="site">
 <h2>leaked_users (3 rows)</h2><table><tr><th>username</th><th>role</th><th>sha256(password)</th></tr><tr><td>j.bloggs</td><td>student</td><td style="font-family:monospace;font-size:12px">5338e6e255466214d4ad3b36d3b8caf6b9c4d832d9ddfb7ac6b783dfcb4da188</td></tr><tr><td>t.okafor</td><td>teacher</td><td style="font-family:monospace;font-size:12px">f9d93a465ee2b7084c8c896ff18a2bb1deea67b6e9d71fc3b669166f14b75132</td></tr><tr><td>admin</td><td>admin</td><td style="font-family:monospace;font-size:12px">be4306f14bd7e902e361bb7482eaa664caee6ecf94861d6863c2108a99ad1801</td></tr></table><form id="pw" style="display:flex;gap:8px;margin-top:16px;max-width:420px"><input id="pwin" placeholder="admin password" autocomplete="off" aria-label="Admin password" style="max-width:none"><button type="submit">Log in as admin</button></form><div id="pwout" style="margin-top:12px"></div>
 </div></section>
-  <section class="card pad kit"><h2>C# starter</h2><div class="codeblock"><pre>using System;
+  <section class="card pad kit"><h2>Starter code</h2><div class="langtabs"><button type="button" data-lang="cs">C#</button><button type="button" data-lang="js">JavaScript</button></div><div class="codeblock" data-lang="cs"><pre>using System;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
@@ -34,7 +34,20 @@ foreach (string word in words)
     {
         string guess = word + d.ToString(&quot;00&quot;);
         // TODO: SHA-256 hash guess, convert to lowercase hex, compare with target
-    }</pre></div></section>
+    }</pre></div><div class="codeblock" data-lang="js"><pre>const target = &quot;be4306f14bd7e902e361bb7482eaa664caee6ecf94861d6863c2108a99ad1801&quot;; // admin&#x27;s hash
+const words = (await (await fetch(&quot;wordlist.txt&quot;)).text()).trim().split(&quot;\n&quot;);
+
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest(&quot;SHA-256&quot;, new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map(b =&gt; b.toString(16).padStart(2, &quot;0&quot;)).join(&quot;&quot;);
+}
+
+for (const word of words) {
+  for (let d = 0; d &lt; 100; d++) {
+    const guess = word + String(d).padStart(2, &quot;0&quot;);
+    // TODO: await sha256Hex(guess) and compare it with target
+  }
+}</pre></div><p class="small">C# runs in your IDE. JavaScript runs in the DevTools Console on this page.</p></section>
   <section id="ctf-panel"></section>
 </main>
 <script src="ctf.js"></script>

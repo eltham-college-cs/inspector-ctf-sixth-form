@@ -12,7 +12,7 @@
 <header class="topbar"><div class="in"><a href="index.html" class="back">&larr; Mission Map</a><span class="brand">INSPECTOR<span>CTF</span><em>Sixth Form</em></span><div id="teambar"></div></div></header>
 <main class="wrap">
   <div id="locknote" class="lockednote hidden">This zone is still locked on the Mission Map. You can look around, but capture the earlier flags first.</div>
-  <section class="brief card"><div><span class="tagline">MISSION 07 · C# or Console · 100 pts</span>
+  <section class="brief card"><div><span class="tagline">MISSION 07 · C# / JS · 100 pts</span>
 <h1>Three Layers Deep</h1>
 <p>This string was pulled from the staff chat. The sender wrapped the message in <b>three different encodings</b>, one inside another, and called it encryption.</p>
 <p>Work out which three, and in which order, from the characters you can see at each stage.</p>
@@ -20,11 +20,17 @@
   <section class="target"><div class="chrome"><i></i><i></i><i></i><span class="url">https://chat.northgate-sixth.example/thread/4417</span></div><div class="site">
 <h2># it-helpdesk</h2><p><b>kev_it</b> <span class="muted">09:13</span><br>Sending the vault phrase triple-wrapped so it is safe. Thirteen is my lucky number, by the way.</p><pre id="blob">AQZ1BGDlAQH1ZwqvAwH2MGLmAzL2AQL5AzH2AmIzAwt2ZGpmAJL2MGMzAJL2LwL1Amx3MN==</pre><p><b>priya_k</b> <span class="muted">09:15</span><br>Kev, that is not encryption.</p>
 </div></section>
-  <section class="card pad kit"><h2>C# toolbox</h2><p class="small">Handy .NET calls. You will not need all of them, and the browser Console works too.</p><div class="codeblock"><pre>byte[] a = Convert.FromBase64String(text);
+  <section class="card pad kit"><h2>Toolbox</h2><p class="small">Handy calls. You will not need all of them.</p><div class="langtabs"><button type="button" data-lang="cs">C#</button><button type="button" data-lang="js">JavaScript</button></div><div class="codeblock" data-lang="cs"><pre>byte[] a = Convert.FromBase64String(text);
 byte[] b = Convert.FromHexString(text);                 // &quot;4a6f&quot; -&gt; bytes
 string s = System.Text.Encoding.ASCII.GetString(bytes);
 string u = Uri.UnescapeDataString(text);                 // %41 -&gt; A
-char shifted = (char)(&#x27;a&#x27; + (c - &#x27;a&#x27; + n) % 26);         // Caesar shift, lowercase letters</pre></div></section>
+char shifted = (char)(&#x27;a&#x27; + (c - &#x27;a&#x27; + n) % 26);         // Caesar shift, lowercase letters</pre></div><div class="codeblock" data-lang="js"><pre>// Handy JavaScript calls. You will not need all of them.
+atob(text)                      // Base64 -&gt; text
+parseInt(&quot;4a&quot;, 16)              // hex pair -&gt; the number 74
+String.fromCharCode(74)         // number -&gt; &quot;J&quot;
+&quot;J&quot;.charCodeAt(0)               // &quot;J&quot; -&gt; 74
+decodeURIComponent(&quot;%41&quot;)       // %41 -&gt; A
+text.match(/../g)               // split text into pairs of characters</pre></div><p class="small">C# runs in your IDE. JavaScript runs in the DevTools Console on this page.</p></section>
   <section id="ctf-panel"></section>
 </main>
 <script src="ctf.js"></script>

@@ -12,7 +12,7 @@
 <header class="topbar"><div class="in"><a href="index.html" class="back">&larr; Mission Map</a><span class="brand">INSPECTOR<span>CTF</span><em>Sixth Form</em></span><div id="teambar"></div></div></header>
 <main class="wrap">
   <div id="locknote" class="lockednote hidden">This zone is still locked on the Mission Map. You can look around, but capture the earlier flags first.</div>
-  <section class="brief card"><div><span class="tagline">MISSION 09 · Application + C# · 200 pts</span>
+  <section class="brief card"><div><span class="tagline">MISSION 09 · Application + C# / JS · 200 pts</span>
 <h1>Forged Signature</h1>
 <p>StudyFlow learned from Cookie Monster: the session cookie now carries a <b>signature</b>, so editing the role gets you rejected. But the signature is made from nothing except the data itself.</p>
 <p>A debug panel is still showing other users' tokens. Compare them.</p>
@@ -20,13 +20,19 @@
   <section class="target"><div class="chrome"><i></i><i></i><i></i><span class="url">https://studyflow.example/dashboard</span></div><div class="site">
 <h2>StudyFlow</h2><div id="sess"></div><button id="sreset" type="button" style="background:#6b7280;margin-top:10px">Reset my session</button><h3 style="margin-top:22px">Debug: recent sessions</h3><table><tr><th>user</th><th>role</th><th>token</th></tr><tr><td>ada</td><td>student</td><td><code>eyJ1c2VyIjoiYWRhIiwicm9sZSI6InN0dWRlbnQifQ==.46</code></td></tr><tr><td>adb</td><td>student</td><td><code>eyJ1c2VyIjoiYWRiIiwicm9sZSI6InN0dWRlbnQifQ==.47</code></td></tr><tr><td>bob</td><td>teacher</td><td><code>eyJ1c2VyIjoiYm9iIiwicm9sZSI6InRlYWNoZXIifQ==.28</code></td></tr></table>
 </div></section>
-  <section class="card pad kit"><h2>C# starter</h2><div class="codeblock"><pre>string json = &quot;{\&quot;user\&quot;:\&quot;ada\&quot;,\&quot;role\&quot;:\&quot;student\&quot;}&quot;;
+  <section class="card pad kit"><h2>Starter code</h2><div class="langtabs"><button type="button" data-lang="cs">C#</button><button type="button" data-lang="js">JavaScript</button></div><div class="codeblock" data-lang="cs"><pre>string json = &quot;{\&quot;user\&quot;:\&quot;ada\&quot;,\&quot;role\&quot;:\&quot;student\&quot;}&quot;;
 string payload = Convert.ToBase64String(System.Text.Encoding.ASCII.GetBytes(json));
 
 // TODO: calculate the two-digit signature for json, once you know the rule
 string signature = &quot;??&quot;;
 
-Console.WriteLine(payload + &quot;.&quot; + signature);</pre></div></section>
+Console.WriteLine(payload + &quot;.&quot; + signature);</pre></div><div class="codeblock" data-lang="js"><pre>const json = JSON.stringify({ user: &quot;ada&quot;, role: &quot;student&quot; });
+const payload = btoa(json);
+
+// TODO: calculate the two-digit signature for json, once you know the rule
+const signature = &quot;??&quot;;
+
+console.log(payload + &quot;.&quot; + signature);</pre></div><p class="small">C# runs in your IDE. JavaScript runs in the DevTools Console on this page.</p></section>
   <section id="ctf-panel"></section>
 </main>
 <script src="ctf.js"></script>
