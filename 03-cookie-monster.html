@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission 03 · Cookie Monster | Inspector CTF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-challenge="c3">
+<header class="topbar"><div class="in"><a href="index.html" class="back">&larr; Mission Map</a><span class="brand">INSPECTOR<span>CTF</span><em>Sixth Form</em></span><div id="teambar"></div></div></header>
+<main class="wrap">
+  <div id="locknote" class="lockednote hidden">This zone is still locked on the Mission Map. You can look around, but capture the earlier flags first.</div>
+  <section class="brief card"><div><span class="tagline">MISSION 03 · Application · 50 pts</span>
+<h1>Cookie Monster</h1>
+<p>The admin dashboard decides who you are from a <b>cookie</b>. The <b>Application</b> panel (Storage in Firefox) lets you edit cookies.</p>
+<p class="goal"><b>Goal:</b> convince the dashboard you are an admin.</p></div><div class="npc" data-avatar="admin" data-cap="Admin: remembers your role in a cookie"></div></section>
+  <section class="target"><div class="chrome"><i></i><i></i><i></i><span class="url">https://admin.northgate-sixth.example/dashboard</span></div><div class="site">
+<h2>Northgate Sixth Form · Admin Dashboard</h2><p>Logged in as: <b id="who">...</b></p><div id="area"></div>
+</div></section>
+  <section id="ctf-panel"></section>
+</main>
+<script src="ctf.js"></script>
+<script>
+(function(){var data=[34, 61, 47, 44, 60, 86, 0, 0, 0, 0, 0, 0, 18, 59, 14, 8, 0, 114, 1, 10, 48, 14, 13, 12, 21, 1, 9, 20];function decode(a,k){return a.map(function(n,i){return String.fromCharCode(n^k.charCodeAt(i%k.length));}).join('');}
+function getCookie(n){var m=document.cookie.match(new RegExp("(?:^|; )"+n+"=([^;]*)"));return m?decodeURIComponent(m[1]):null;}
+var role=getCookie("ctf_role");if(!role){document.cookie="ctf_role=student; path=/; max-age=86400; SameSite=Lax";role=getCookie("ctf_role")||"student";}
+document.getElementById("who").textContent=role;var area=document.getElementById("area");
+if(role.trim().toLowerCase()==="admin"){area.innerHTML='<p class="ok">Welcome, administrator.</p><div class="reveal">'+decode(data,"admin-cookie")+"</div>";}else{area.innerHTML='<p class="err">Access denied. Admin area is for role = admin only.</p><p class="muted">This page must be opened from the website, not as a local file, for cookies to work.</p>';}})();
+</script>
+</body>
+</html>

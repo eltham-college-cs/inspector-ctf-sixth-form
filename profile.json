@@ -1,0 +1,11 @@
+{
+  "id": 80417,
+  "name": "Sam Example",
+  "form": "12X",
+  "house": "Raleigh",
+  "internal": {
+    "admin_note": "Students can see this if they look. Flag: CYBER{apis_overshare}",
+    "parent_email": "parent@example.invalid",
+    "debug": true
+  }
+}

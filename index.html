@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspector CTF · Sixth Form Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="in"><span class="brand">INSPECTOR<span>CTF</span><em>Sixth Form</em></span><div id="teambar"></div><button id="switchteam" type="button">Switch team</button></div></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="card pad">
+      <div class="crew" id="crew"></div>
+      <h1>Mission Map: <span>60 minutes, 14 flags.</span></h1>
+      <p>Training Camp is a five-flag warm-up with browser <b>DevTools</b> (<kbd>F12</kbd>). After that the missions need reasoning and code: write your <b>C#</b> in your usual IDE. Every flag looks like <code>CYBER{...}</code>. Submit it to get a <b>4-character capture code</b>, then read the code to Mission Control and explain how you got there.</p>
+      <div class="rules">
+        <div><b>50&ndash;300</b>points per flag, by zone</div>
+        <div><b>+50</b>First Blood: first team to capture a flag</div>
+        <div><b>4</b>free hint tokens per team, then &minus;50 each</div>
+        <div><b>&minus;25</b>for calling in a decoy or a made-up code</div>
+      </div>
+    </div>
+    <div class="card pad side">
+      <div class="byte-row" id="hubbyte"></div>
+      <h2 style="margin-top:14px">My capture codes</h2>
+      <div id="mycodes"></div>
+      <h2 style="margin-top:16px">Catch up with my team</h2>
+      <p class="small" style="margin:2px 0 8px">A teammate found a flag? Enter it here to unlock the same zones. Only the finder calls in the code.</p>
+      <form id="catchup" class="submit" autocomplete="off"><label class="sr" for="cuin">Teammate's flag</label><input id="cuin" type="text" placeholder="CYBER{...}" spellcheck="false"><button class="btn mint small" type="submit">Catch up</button></form>
+      <div class="fb" id="cufb" aria-live="polite"></div>
+    </div>
+  </section>
+  <section id="map" aria-label="Missions"></section>
+  <div class="card pad" style="margin-top:20px">
+    <h2>Rules of engagement</h2>
+    <p class="small" style="font-size:15px">Every target here is a practice page built for this lesson, with made-up people and data. Use these techniques only on systems you have permission to test: doing otherwise is an offence under the Computer Misuse Act 1990. Codes only work for your own team.</p>
+  </div>
+  <footer class="foot">Inspector CTF · Sixth Form Edition · Eltham College Computer Science</footer>
+</main>
+<script src="ctf.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission 08 · Mask Off | Inspector CTF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-challenge="c8">
+<header class="topbar"><div class="in"><a href="index.html" class="back">&larr; Mission Map</a><span class="brand">INSPECTOR<span>CTF</span><em>Sixth Form</em></span><div id="teambar"></div></div></header>
+<main class="wrap">
+  <div id="locknote" class="lockednote hidden">This zone is still locked on the Mission Map. You can look around, but capture the earlier flags first.</div>
+  <section class="brief card"><div><span class="tagline">MISSION 08 · C# · 100 pts</span>
+<h1>Mask Off</h1>
+<p>This note was "encrypted" by XORing every byte with the <b>same single byte</b>. You do not know the key, but you do know the note contains a flag, and every flag starts <code>CYBER{</code>.</p>
+<p class="goal"><b>Goal:</b> write a C# program that finds the key and prints the note.</p></div><div class="npc" data-avatar="analyst" data-cap="Analyst: 256 keys is not many"></div></section>
+  <section class="target"><div class="chrome"><i></i><i></i><i></i><span class="url">evidence://locker/item-0814.bin</span></div><div class="site">
+<h2>Item 0814 · hex dump</h2><pre>e6e0e2e9f387e9e8f3e28796939d87d3cfc287d1c6d2cbd387d7cfd5c6d4c287ced487e4fee5e2f5dcc8c9c2f8c5ded3c2f8ccc2ded4f8c1c6cbcbf8c1c6d4d3da878a87c5d2d5c987c6c1d3c2d587d5c2c6c3cec9c089</pre><p class="muted">87 bytes. Cipher: single-byte XOR.</p>
+</div></section>
+  <section class="card pad kit"><h2>C# starter</h2><div class="codeblock"><pre>byte[] cipher = Convert.FromHexString(&quot;e6e0e2e9f387e9e8f3e28796939d87d3cfc287d1c6d2cbd387d7cfd5c6d4c287ced487e4fee5e2f5dcc8c9c2f8c5ded3c2f8ccc2ded4f8c1c6cbcbf8c1c6d4d3da878a87c5d2d5c987c6c1d3c2d587d5c2c6c3cec9c089&quot;);
+
+for (int key = 0; key &lt; 256; key++)
+{
+    char[] plain = new char[cipher.Length];
+    // TODO: XOR each cipher byte with key and store the result in plain
+
+    string text = new string(plain);
+    // TODO: print key and text, but only when text contains &quot;CYBER{&quot;
+}</pre></div></section>
+  <section id="ctf-panel"></section>
+</main>
+<script src="ctf.js"></script>
+
+</body>
+</html>

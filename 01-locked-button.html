@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission 01 · The Locked Button | Inspector CTF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-challenge="c1">
+<header class="topbar"><div class="in"><a href="index.html" class="back">&larr; Mission Map</a><span class="brand">INSPECTOR<span>CTF</span><em>Sixth Form</em></span><div id="teambar"></div></div></header>
+<main class="wrap">
+  <div id="locknote" class="lockednote hidden">This zone is still locked on the Mission Map. You can look around, but capture the earlier flags first.</div>
+  <section class="brief card"><div><span class="tagline">MISSION 01 · Elements · 50 pts</span>
+<h1>The Locked Button</h1>
+<p>PrizePal greys out a reward you are not entitled to. The only thing stopping you is an HTML attribute.</p>
+<p class="goal"><b>Goal:</b> enable the button and claim the prize.</p></div><div class="npc" data-avatar="admin" data-cap="Site owner: sure the button is enough"></div></section>
+  <section class="target"><div class="chrome"><i></i><i></i><i></i><span class="url">https://prizepal.example/rewards</span></div><div class="site">
+<h2>PrizePal Rewards</h2><p>Your membership: <b>Bronze</b></p><div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px;max-width:420px"><h3 style="margin:6px 0">Mystery Mega Prize</h3><p class="muted">Gold members only.</p><button id="claim" disabled>Claim prize</button><div id="prize"></div></div>
+</div></section>
+  <section id="ctf-panel"></section>
+</main>
+<script src="ctf.js"></script>
+<script>
+(function(){var data=[36, 54, 46, 33, 63, 30, 3, 7, 19, 23, 21, 48, 24, 22, 24, 22, 25, 61, 17, 26, 2, 48, 15, 8, 4, 0, 3, 22, 24];function decode(a,k){return a.map(function(n,i){return String.fromCharCode(n^k.charCodeAt(i%k.length));}).join('');}
+document.getElementById("claim").addEventListener("click",function(){if(this.disabled)return;document.getElementById("prize").innerHTML='<p class="ok">Prize claimed. The server never checked you were Gold.</p><div class="reveal">'+decode(data,"goldmember")+"</div>";});})();
+</script>
+</body>
+</html>

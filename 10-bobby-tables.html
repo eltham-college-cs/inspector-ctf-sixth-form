@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission 10 · Little Bobby Tables | Inspector CTF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-challenge="c10">
+<header class="topbar"><div class="in"><a href="index.html" class="back">&larr; Mission Map</a><span class="brand">INSPECTOR<span>CTF</span><em>Sixth Form</em></span><div id="teambar"></div></div></header>
+<main class="wrap">
+  <div id="locknote" class="lockednote hidden">This zone is still locked on the Mission Map. You can look around, but capture the earlier flags first.</div>
+  <section class="brief card"><div><span class="tagline">MISSION 10 · SQL · 200 pts</span>
+<h1>Little Bobby Tables</h1>
+<p>The tuck shop search builds its SQL by gluing your text into the middle of a query. The page prints the query it ran, and its error messages, to help the developer debug.</p>
+<p>The database also holds something that is not on the menu.</p>
+<p class="goal"><b>Goal:</b> make the search return rows it was never meant to, then read the staff table.</p></div><div class="npc" data-avatar="shop" data-cap="Tuck shop: built the search in a weekend"></div></section>
+  <section class="target"><div class="chrome"><i></i><i></i><i></i><span class="url">https://tuckshop.northgate-sixth.example/search</span></div><div class="site">
+<h2>Tuck Shop · Menu search</h2><form id="q" style="display:flex;gap:8px;max-width:520px"><input id="term" placeholder="Search the menu, e.g. juice" autocomplete="off" spellcheck="false" aria-label="Search term" style="max-width:none"><button type="submit">Search</button></form><p class="muted" style="margin:14px 0 4px">Query sent to the database:</p><pre id="sql"></pre><div id="res"></div>
+</div></section>
+  <section id="ctf-panel"></section>
+</main>
+<script src="ctf.js"></script>
+<script src="tuckshop.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission 05 · Wiretap | Inspector CTF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-challenge="c5">
+<header class="topbar"><div class="in"><a href="index.html" class="back">&larr; Mission Map</a><span class="brand">INSPECTOR<span>CTF</span><em>Sixth Form</em></span><div id="teambar"></div></div></header>
+<main class="wrap">
+  <div id="locknote" class="lockednote hidden">This zone is still locked on the Mission Map. You can look around, but capture the earlier flags first.</div>
+  <section class="brief card"><div><span class="tagline">MISSION 05 · Network · 50 pts</span>
+<h1>Wiretap</h1>
+<p>The student portal fetches your profile in the background and shows three fields. The <b>Network</b> panel records every request, but only while it is open: open it, <b>then refresh</b>.</p>
+<p class="goal"><b>Goal:</b> find what the server sent but the page never showed.</p></div><div class="npc" data-avatar="analyst" data-cap="Analyst: watch the wire, not the page"></div></section>
+  <section class="target"><div class="chrome"><i></i><i></i><i></i><span class="url">https://portal.northgate-sixth.example/my-profile</span></div><div class="site">
+<h2>My Profile</h2><div id="profile" class="muted">Loading profile...</div>
+</div></section>
+  <section id="ctf-panel"></section>
+</main>
+<script src="ctf.js"></script>
+<script>
+fetch("profile.json?v="+Date.now()).then(function(r){return r.json();}).then(function(p){document.getElementById("profile").innerHTML='<p style="color:#111"><b>Name:</b> '+p.name+"<br><b>Form:</b> "+p.form+"<br><b>House:</b> "+p.house+"</p>";}).catch(function(){document.getElementById("profile").textContent="Could not load profile. This mission must be opened from the website, not as a local file.";});
+</script>
+</body>
+</html>

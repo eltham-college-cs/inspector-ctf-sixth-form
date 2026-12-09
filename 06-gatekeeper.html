@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission 06 · Minified Gatekeeper | Inspector CTF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-challenge="c6">
+<header class="topbar"><div class="in"><a href="index.html" class="back">&larr; Mission Map</a><span class="brand">INSPECTOR<span>CTF</span><em>Sixth Form</em></span><div id="teambar"></div></div></header>
+<main class="wrap">
+  <div id="locknote" class="lockednote hidden">This zone is still locked on the Mission Map. You can look around, but capture the earlier flags first.</div>
+  <section class="brief card"><div><span class="tagline">MISSION 06 · Sources + breakpoints · 100 pts</span>
+<h1>Minified Gatekeeper</h1>
+<p>After the last incident, the developer "secured" the exam-papers vault: the script is minified and the password is no longer written anywhere in it. It is assembled at run time.</p>
+<p>Reading it is one route. Letting the browser do the work and <b>pausing it at the right moment</b> is faster.</p>
+<p class="goal"><b>Goal:</b> recover the password and open the vault.</p></div><div class="npc" data-avatar="dev" data-cap="Dev: says nobody can read minified code"></div></section>
+  <section class="target"><div class="chrome"><i></i><i></i><i></i><span class="url">https://vault.northgate-sixth.example/exam-papers</span></div><div class="site">
+<h2>Exam Papers Vault</h2><p class="muted">Heads of department only.</p><form id="gate" style="display:grid;gap:10px;max-width:320px"><input id="gpw" type="password" placeholder="Vault password" autocomplete="off" aria-label="Vault password"><button type="submit">Unlock</button></form><div id="gout" style="margin-top:12px"></div>
+</div></section>
+  <section id="ctf-panel"></section>
+</main>
+<script src="ctf.js"></script>
+<script src="gate.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission 04 · Talk to the Console | Inspector CTF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-challenge="c4">
+<header class="topbar"><div class="in"><a href="index.html" class="back">&larr; Mission Map</a><span class="brand">INSPECTOR<span>CTF</span><em>Sixth Form</em></span><div id="teambar"></div></div></header>
+<main class="wrap">
+  <div id="locknote" class="lockednote hidden">This zone is still locked on the Mission Map. You can look around, but capture the earlier flags first.</div>
+  <section class="brief card"><div><span class="tagline">MISSION 04 · Console · 50 pts</span>
+<h1>Talk to the Console</h1>
+<p>Click Champion awards a trophy at <b>1,000,000 clicks</b>. The score is a JavaScript variable in your browser, and the developer left a note in the <b>Console</b>.</p>
+<p class="goal"><b>Goal:</b> win the trophy without a million clicks.</p></div><div class="npc" data-avatar="dev" data-cap="Dev: left debug mode on"></div></section>
+  <section class="target"><div class="chrome"><i></i><i></i><i></i><span class="url">https://clickchampion.example/play</span></div><div class="site">
+<div style="text-align:center"><h2>Click Champion</h2><p class="muted">Reach 1,000,000 clicks to win.</p><div style="font:800 48px monospace" id="display">0</div><button id="clicker" style="font-size:20px;padding:14px 30px">CLICK</button><div id="trophy" style="margin-top:12px"></div></div>
+</div></section>
+  <section id="ctf-panel"></section>
+</main>
+<script src="ctf.js"></script>
+<script>
+var score = 0;
+var GOAL = 1000000;
+(function(){var data=[55, 43, 45, 53, 58, 2, 23, 29, 1, 3, 7, 21, 17, 45, 6, 3, 55, 24, 43, 1, 26, 0, 13, 11, 4, 29, 24, 21, 26, 4];function decode(a,k){return a.map(function(n,i){return String.fromCharCode(n^k.charCodeAt(i%k.length));}).join('');}
+console.log("%cClick Champion v1.0 (debug build)","font-size:16px;font-weight:bold;color:#2563eb");console.log("Developer note: type help() for debug commands.");
+window.help=function(){console.log("Debug commands:\n  score         shows the current score (it is a variable)\n  score = 50    sets the score to 50\n  GOAL          clicks needed for the trophy");return "Remember to remove debug mode before release.";};
+document.getElementById("clicker").addEventListener("click",function(){score=Number(score)+1;document.getElementById("display").textContent=score.toLocaleString("en-GB");if(score>=GOAL){document.getElementById("trophy").innerHTML='<p class="ok">Champion. Your trophy code:</p><div class="reveal">'+decode(data,"trophy")+"</div>";}});})();
+</script>
+</body>
+</html>

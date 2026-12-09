@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission 07 · Three Layers Deep | Inspector CTF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-challenge="c7">
+<header class="topbar"><div class="in"><a href="index.html" class="back">&larr; Mission Map</a><span class="brand">INSPECTOR<span>CTF</span><em>Sixth Form</em></span><div id="teambar"></div></div></header>
+<main class="wrap">
+  <div id="locknote" class="lockednote hidden">This zone is still locked on the Mission Map. You can look around, but capture the earlier flags first.</div>
+  <section class="brief card"><div><span class="tagline">MISSION 07 · C# or Console · 100 pts</span>
+<h1>Three Layers Deep</h1>
+<p>This string was pulled from the staff chat. The sender wrapped the message in <b>three different encodings</b>, one inside another, and called it encryption.</p>
+<p>Work out which three, and in which order, from the characters you can see at each stage.</p>
+<p class="goal"><b>Goal:</b> peel all three layers to reach the flag.</p></div><div class="npc" data-avatar="analyst" data-cap="Analyst: every encoding has a tell"></div></section>
+  <section class="target"><div class="chrome"><i></i><i></i><i></i><span class="url">https://chat.northgate-sixth.example/thread/4417</span></div><div class="site">
+<h2># it-helpdesk</h2><p><b>kev_it</b> <span class="muted">09:13</span><br>Sending the vault phrase triple-wrapped so it is safe. Thirteen is my lucky number, by the way.</p><pre id="blob">AQZ1BGDlAQH1ZwqvAwH2MGLmAzL2AQL5AzH2AmIzAwt2ZGpmAJL2MGMzAJL2LwL1Amx3MN==</pre><p><b>priya_k</b> <span class="muted">09:15</span><br>Kev, that is not encryption.</p>
+</div></section>
+  <section class="card pad kit"><h2>C# toolbox</h2><p class="small">Handy .NET calls. You will not need all of them, and the browser Console works too.</p><div class="codeblock"><pre>byte[] a = Convert.FromBase64String(text);
+byte[] b = Convert.FromHexString(text);                 // &quot;4a6f&quot; -&gt; bytes
+string s = System.Text.Encoding.ASCII.GetString(bytes);
+string u = Uri.UnescapeDataString(text);                 // %41 -&gt; A
+char shifted = (char)(&#x27;a&#x27; + (c - &#x27;a&#x27; + n) % 26);         // Caesar shift, lowercase letters</pre></div></section>
+  <section id="ctf-panel"></section>
+</main>
+<script src="ctf.js"></script>
+
+</body>
+</html>

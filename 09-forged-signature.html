@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission 09 · Forged Signature | Inspector CTF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-challenge="c9">
+<header class="topbar"><div class="in"><a href="index.html" class="back">&larr; Mission Map</a><span class="brand">INSPECTOR<span>CTF</span><em>Sixth Form</em></span><div id="teambar"></div></div></header>
+<main class="wrap">
+  <div id="locknote" class="lockednote hidden">This zone is still locked on the Mission Map. You can look around, but capture the earlier flags first.</div>
+  <section class="brief card"><div><span class="tagline">MISSION 09 · Application + C# · 200 pts</span>
+<h1>Forged Signature</h1>
+<p>StudyFlow learned from Cookie Monster: the session cookie now carries a <b>signature</b>, so editing the role gets you rejected. But the signature is made from nothing except the data itself.</p>
+<p>A debug panel is still showing other users' tokens. Compare them.</p>
+<p class="goal"><b>Goal:</b> work out how the signature is calculated and forge a valid <code>admin</code> session in the <code>sf_session</code> cookie.</p></div><div class="npc" data-avatar="dev" data-cap="Dev: added a signature this time"></div></section>
+  <section class="target"><div class="chrome"><i></i><i></i><i></i><span class="url">https://studyflow.example/dashboard</span></div><div class="site">
+<h2>StudyFlow</h2><div id="sess"></div><button id="sreset" type="button" style="background:#6b7280;margin-top:10px">Reset my session</button><h3 style="margin-top:22px">Debug: recent sessions</h3><table><tr><th>user</th><th>role</th><th>token</th></tr><tr><td>ada</td><td>student</td><td><code>eyJ1c2VyIjoiYWRhIiwicm9sZSI6InN0dWRlbnQifQ==.46</code></td></tr><tr><td>adb</td><td>student</td><td><code>eyJ1c2VyIjoiYWRiIiwicm9sZSI6InN0dWRlbnQifQ==.47</code></td></tr><tr><td>bob</td><td>teacher</td><td><code>eyJ1c2VyIjoiYm9iIiwicm9sZSI6InRlYWNoZXIifQ==.28</code></td></tr></table>
+</div></section>
+  <section class="card pad kit"><h2>C# starter</h2><div class="codeblock"><pre>string json = &quot;{\&quot;user\&quot;:\&quot;ada\&quot;,\&quot;role\&quot;:\&quot;student\&quot;}&quot;;
+string payload = Convert.ToBase64String(System.Text.Encoding.ASCII.GetBytes(json));
+
+// TODO: calculate the two-digit signature for json, once you know the rule
+string signature = &quot;??&quot;;
+
+Console.WriteLine(payload + &quot;.&quot; + signature);</pre></div></section>
+  <section id="ctf-panel"></section>
+</main>
+<script src="ctf.js"></script>
+<script>
+(function(){var D=[34, 61, 47, 44, 60, 86, 5, 7, 23, 4, 14, 23, 20, 9, 30, 54, 15, 95, 3, 48, 28, 8, 17, 59, 18, 13, 10, 7, 15, 89, 19, 29, 23, 20, 24];function decode(a,k){return a.map(function(n,i){return String.fromCharCode(n^k.charCodeAt(i%k.length));}).join('');}
+function cs(j){for(var s=0,i=0;i<j.length;i++)s=(s+j.charCodeAt(i))%256;return(s<16?"0":"")+s.toString(16);}
+function mk(o){var j=JSON.stringify(o);return btoa(j)+"."+cs(j);}
+function get(){var m=document.cookie.match(/(?:^|; )sf_session=([^;]*)/);return m?m[1]:null;}
+function set(v){document.cookie="sf_session="+v+"; path=/; max-age=86400; SameSite=Lax";}
+var out=document.getElementById("sess"),t=get();if(!t){set(mk({user:"guest",role:"student"}));t=get();}
+document.getElementById("sreset").addEventListener("click",function(){set(mk({user:"guest",role:"student"}));location.reload();});
+if(!t){out.innerHTML='<p class="err">Cookies are unavailable. Open this mission from the website, not as a local file.</p>';return;}
+var i=t.lastIndexOf("."),j,o;try{j=atob(t.slice(0,i));o=JSON.parse(j);}catch(e){out.innerHTML='<p class="err">Session rejected: the token could not be read.</p>';return;}
+if(i<0||cs(j)!==t.slice(i+1).toLowerCase()){out.innerHTML='<p class="err">Session rejected: signature check failed. Tampering detected.</p>';return;}
+var h="<p>Signed in as <b>"+String(o.user).replace(/[<&]/g,"")+"</b> ("+String(o.role).replace(/[<&]/g,"")+")</p>";
+if(o.role==="admin")h+='<p class="ok">Admin console unlocked.</p><div class="reveal">'+decode(D,"admin-forged")+"</div>";else h+='<p class="muted">Admin console: admins only.</p>';out.innerHTML=h;})();
+</script>
+</body>
+</html>
